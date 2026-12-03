@@ -166,7 +166,7 @@
     \column{0.48\textwidth}
     \tableofcontents[sections={1-6}]
     \column{0.48\textwidth}
-    \tableofcontents[sections={7}]
+    \tableofcontents[sections={7-8}]
   \end{columns}
 \end{frame}
 
@@ -325,6 +325,7 @@
   \end{columns}
 \end{frame}
 
+\subsection{Fundamentos e Evolução do OCR}
 \begin{frame}{Referencial Teórico: Fundamentos e Evolução do OCR}
   % Parte Superior: Pipeline Visual Didático
   {\scriptsize\bfseries\color{senacblue}1. Pipeline Clássico de Reconhecimento Óptico de Caracteres (OCR)}
@@ -398,6 +399,7 @@
 % ==============================================================================
 % SLIDE 2: CNNs, DERIVADOS (U-NET, CRNN + CTC) E QUANTIZAÇÃO
 % ==============================================================================
+\subsection{Deep Learning para OCR}
 \begin{frame}{Referencial Teórico: Arquiteturas de Deep Learning para OCR}
   \begin{columns}[t]
     % Coluna Esquerda: Anatomia da CNN + Quantização
@@ -446,6 +448,7 @@
   \fonteslide{Adaptado de Ayeni (2022), Atika et al. (2022), Jadon (2020), Shi, Bai e Yao (2017) e Ferreira (2022).}
 \end{frame}
 
+\subsection{Trabalhos Correlatos}
 \begin{frame}{Trabalhos Correlatos}
   \centering
   \scriptsize
@@ -480,7 +483,7 @@
 \section{Desenvolvimento}
 % ===============================================================
 \subsection{Metodologia de Pesquisa}
-\begin{frame}{Metodologia de Pesquisa: Etapas e POCs}
+\begin{frame}{Desenvolvimento \textbar{} Metodologia de Pesquisa: Etapas e POCs}
   \begin{columns}[t]
     \column{0.48\textwidth}
     {\footnotesize\bfseries\color{senacblue}Delineamento}
@@ -503,7 +506,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Metodologia de Pesquisa: Fluxos Abandonados}
+\begin{frame}{Desenvolvimento \textbar{} Metodologia de Pesquisa: Fluxos Abandonados}
   \begin{columns}[t]
     \column{0.32\textwidth}
     {\scriptsize\bfseries\color{senacblue}1. Encoder-Decoder ($192\times192$)}
@@ -540,7 +543,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Metodologia de Pesquisa: Métricas Avaliadas}
+\begin{frame}{Desenvolvimento \textbar{} Metodologia de Pesquisa: Métricas Avaliadas}
   \centering
   \scriptsize
   \renewcommand{\arraystretch}{1.25}
@@ -560,7 +563,7 @@
   \end{tabular}
 \end{frame}
 
-\begin{frame}{Metodologia de Pesquisa: Definição das Métricas}
+\begin{frame}{Desenvolvimento \textbar{} Metodologia de Pesquisa: Definição das Métricas}
   \begin{columns}[t]
     \column{0.49\textwidth}
     {\scriptsize\bfseries\color{senacorange}OCR (H1)}
@@ -602,14 +605,14 @@
 \end{frame}
 
 \subsection{Implementação do Fluxo Definitivo}
-\begin{frame}{Implementação: Sequência de um Ciclo em \only<1>{\textcolor{corBorda}{Borda}}\only<2>{\textcolor{corNuvem}{Nuvem}}}
+\begin{frame}{Desenvolvimento \textbar{} Implementação: Sequência de um Ciclo em \only<1>{\textcolor{corBorda}{Borda}}\only<2>{\textcolor{corNuvem}{Nuvem}}}
   \centering
   \only<1>{\resizebox{\textwidth}{!}{\input{sections/desenvolvimento/uml_borda}}}%
   \only<2>{\resizebox{!}{6.4cm}{\input{sections/desenvolvimento/uml_nuvem}}}
   \fonteslide{Fonte: Elaborado pelos autores (2026).}
 \end{frame}
 
-\begin{frame}{Implementação: Protótipo em Bancada}
+\begin{frame}{Desenvolvimento \textbar{} Implementação: Protótipo em Bancada}
   \centering
   \begin{minipage}[t]{0.36\textwidth}\centering
     \includegraphics[height=3.7cm]{sections/imagens/prototipo_conjunto.jpg}\\[2pt]
@@ -631,13 +634,13 @@
 \end{frame}
 
 \subsection{Resultados Alcançados}
-\begin{frame}{Resultados: H1 --- Quantização INT8}
+\begin{frame}{Desenvolvimento \textbar{} Resultados: H1 --- Quantização INT8}
   \begin{columns}[c]
     \column{0.52\textwidth}
     \centering
     \begin{tikzpicture}
       \begin{axis}[estiloSlides, ybar, width=\linewidth, height=4.6cm,
-          bar width=1.0cm, ymin=90, ymax=97, enlarge x limits=0.6,
+          bar width=1.0cm, ymin=0, ymax=112, ytick={0,25,50,75,100}, enlarge x limits=0.6,
           symbolic x coords={Float32,INT8}, xtick=data,
           ylabel={Acerto por dígito (\%)},
           nodes near coords, nodes near coords style={font=\footnotesize\bfseries},
@@ -658,7 +661,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Resultados: Leitura de Ponta a Ponta}
+\begin{frame}{Desenvolvimento \textbar{} Resultados: Leitura de Ponta a Ponta}
   \begin{columns}[c]
     \column{0.58\textwidth}
     \centering
@@ -687,7 +690,7 @@
   \fonteslide{Placa e servidor produziram leituras idênticas nos 33 quadros da bancada enviados à placa.}
 \end{frame}
 
-\begin{frame}{Resultados: Leituras do Hidrômetro Físico (30 Fotos)}
+\begin{frame}{Desenvolvimento \textbar{} Resultados: Leituras do Hidrômetro Físico (30 Fotos)}
   \centering
   \includegraphics[width=\linewidth]{sections/imagens/ocr_grade_bancada.png}\\[3pt]
   {\scriptsize \textcolor{corOk}{\textbf{25 de 30}} leituras exatas e 175 de 180 dígitos; os
@@ -696,7 +699,7 @@
   linhas laranja dividem as fatias e os retângulos azuis marcam a face enviada ao classificador.}
 \end{frame}
 
-\begin{frame}{Resultados: H2 --- Custo Computacional no Nó}
+\begin{frame}{Desenvolvimento \textbar{} Resultados: H2 --- Custo Computacional no Nó}
   \begin{columns}[c]
     \column{0.55\textwidth}
     \centering
@@ -734,7 +737,7 @@
   \fonteslide{Fonte: Elaborado pelos autores (2026). Medianas de 30 ciclos por fluxo, com a ROI calibrada e o rádio em classe A.}
 \end{frame}
 
-\begin{frame}{Resultados: Latência e Entrega (Métricas Complementares)}
+\begin{frame}{Desenvolvimento \textbar{} Resultados: Latência e Entrega (Métricas Complementares)}
   \begin{columns}[t]
     \column{0.49\textwidth}
     \centering
@@ -780,7 +783,7 @@
   \fonteslide{Fonte: Elaborado pelos autores (2026). Testes finais, com a ROI calibrada e o rádio em classe A.}
 \end{frame}
 
-\begin{frame}{Resultados: H3 --- Energia por Leitura}
+\begin{frame}{Desenvolvimento \textbar{} Resultados: H3 --- Energia por Leitura}
   \begin{columns}[c]
     \column{0.6\textwidth}
     \centering
@@ -809,7 +812,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Resultados: H3 --- Autonomia Estimada}
+\begin{frame}{Desenvolvimento \textbar{} Resultados: H3 --- Autonomia Estimada}
   \begin{columns}[c]
     \column{0.55\textwidth}
     \centering
@@ -841,6 +844,9 @@
   \fonteslide{Fonte: Elaborado pelos autores (2026). Modelo ideal, sem perdas do regulador nem autodescarga; o modelo reproduz as cargas medidas (2,92 e 0,180 contra 2,91 e 0,175~mAh).}
 \end{frame}
 
+% ===============================================================
+\section{Conclusão}
+% ===============================================================
 \subsection{Retomada dos Objetivos}
 \begin{frame}{Retomada dos Objetivos e Hipóteses}
   \begin{block}{Resposta à Pergunta de Pesquisa}
