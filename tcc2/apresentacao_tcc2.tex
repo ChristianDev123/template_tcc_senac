@@ -177,7 +177,8 @@
   \begin{columns}[c]
     \column{0.56\textwidth}
     \begin{itemize}\footnotesize
-      \setlength{\itemsep}{3pt}
+      \setlength{\itemsep}{2.5pt}
+      \item \textbf{Indústria 4.0 e IoT}: digitalização contínua e \textit{smart metering} no contexto de cidades inteligentes.
       \item Medidores analógicos predominam e exigem leitura manual.
       \item Substituição por medidores inteligentes tem custo elevado.
       \item \textbf{\textit{Retrofitting}}: câmera + microcontrolador + \textbf{LoRaWAN}.
@@ -196,7 +197,7 @@
       \end{tikzpicture}%
     }\\[2pt]
     {\tiny Ilustração: Hidrômetro}
-    {\tiny Fonte: Kucev  (2020)}
+    {\tiny Fonte: Kucev (2020) e Tedjojuwono e Jahja (2024)}
   \end{columns}
 
   \vspace{0.15cm}
@@ -204,7 +205,6 @@
     \scriptsize De que maneira a adoção de processamento em borda ou em nuvem impacta eficiência energética, acurácia, complexidade de desenvolvimento de firmware e desempenho computacional em \textit{smart metering} via LoRaWAN?
   \end{block}
 \end{frame}
-
 % ===============================================================
 \section{Objetivos}
 % ===============================================================
@@ -325,40 +325,125 @@
   \end{columns}
 \end{frame}
 
-\subsection{OCR e Edge $\times$ Cloud}
-\begin{frame}{Referencial Teórico: OCR e Edge $\times$ Cloud Computing}
+\begin{frame}{Referencial Teórico: Fundamentos e Evolução do OCR}
+  % Parte Superior: Pipeline Visual Didático
+  {\scriptsize\bfseries\color{senacblue}1. Pipeline Clássico de Reconhecimento Óptico de Caracteres (OCR)}
+  \vspace{0.15cm}
+
+  \begin{center}
+    \begin{tikzpicture}[
+      node distance=0.35cm,
+      box/.style={
+        rectangle, rounded corners=3pt, draw=senacblue, fill=senacblue!8,
+        text width=2.45cm, minimum height=1.15cm, align=center, font=\scriptsize
+      },
+      arrow/.style={-{Stealth[scale=0.9]}, thick, color=senacblue}
+    ]
+      \node[box] (step1) {\textbf{1. Pré-processamento}\\ \tiny Escala de cinza, contraste e remoção de ruído};
+      \node[box, right=of step1] (step2) {\textbf{2. Localização (ROI)}\\ \tiny Detecção e recorte da janela dos dígitos};
+      \node[box, right=of step2] (step3) {\textbf{3. Classificação}\\ \tiny Inferência dos caracteres (individual ou sequência)};
+      \node[box, right=of step3] (step4) {\textbf{4. Pós-processamento}\\ \tiny Validação sintática e montagem da leitura};
+
+      \draw[arrow] (step1) -- (step2);
+      \draw[arrow] (step2) -- (step3);
+      \draw[arrow] (step3) -- (step4);
+    \end{tikzpicture}
+  \end{center}
+
+  \vspace{0.25cm}
+
+  % Parte Inferior: As 3 Gerações do OCR em 3 colunas comparativas
+  {\scriptsize\bfseries\color{senacblue}Evolução Tecnológica das Abordagens de OCR}
+  \vspace{0.1cm}
+
   \begin{columns}[t]
-    \column{0.48\textwidth}
-    {\scriptsize\bfseries\color{senacblue}Pipeline e CNNs}
-    \begin{itemize}\scriptsize
-      \setlength{\itemsep}{1pt}
-      \item Etapas: pré-processamento, localização/segmentação (ROI), classificação e pós-processamento.
-      \item \textbf{CNNs}: convolução, \textit{max pooling} e camadas densas.
-    \end{itemize}
-    \column{0.49\textwidth}
-    {\scriptsize\bfseries\color{senacblue}Segmentação, Sequência e Quantização}
-    \begin{itemize}\scriptsize
-      \setlength{\itemsep}{1pt}
-      \item \textbf{U-Net} (\textit{encoder}--\textit{decoder}) e \textbf{CRNN + CTC} (leitura sequencial; LSTMs caras em microcontroladores).
-      \item \textbf{Quantização INT8 e QAT}: reduzem memória e aceleram a inferência embarcada.
-    \end{itemize}
+    \column{0.32\textwidth}
+    \begin{block}{\scriptsize 1ª Geração: Heurística}
+      \scriptsize
+      \textbf{Template Matching}
+      \begin{itemize}\scriptsize
+        \setlength{\itemsep}{1pt}
+        \item Sobreposição pixel a pixel com gabaritos fixos.
+        \item \textbf{Limitação:} sensível a rotação, escala e iluminação.
+      \end{itemize}
+    \end{block}
+
+    \column{0.32\textwidth}
+    \begin{block}{\scriptsize 2ª Geração: ML Clássico}
+      \scriptsize
+      \textbf{Features Manuais + SVM/MLP}
+      \begin{itemize}\scriptsize
+        \setlength{\itemsep}{1pt}
+        \item Extração manual de bordas (HOG, SIFT).
+        \item \textbf{Limitação:} exige forte engenharia de atributos.
+      \end{itemize}
+    \end{block}
+
+    \column{0.32\textwidth}
+    \begin{block}{\scriptsize 3ª Geração: Deep Learning}
+      \scriptsize
+      \textbf{Redes Neurais (\textit{End-to-End})}
+      \begin{itemize}\scriptsize
+        \setlength{\itemsep}{1pt}
+        \item Aprende padrões visuais direto dos pixels.
+        \item Alta robustez a ruídos e variações reais de campo.
+      \end{itemize}
+    \end{block}
   \end{columns}
+
   \vspace{0.2cm}
-  \centering
-  \scriptsize
-  \renewcommand{\arraystretch}{1.05}
-  \begin{tabular}{@{}l >{\raggedright\arraybackslash}p{5.0cm} >{\raggedright\arraybackslash}p{5.0cm}@{}}
-    \toprule
-    \textbf{Critério} & \textbf{\color{corBorda}Edge Computing (Borda)} & \textbf{\color{corNuvem}Cloud Computing (Nuvem)} \\
-    \midrule
-    \textbf{Processamento} & Local no dispositivo final (ESP32-CAM) & Remoto em servidor \\
-    \textbf{Tráfego de rede} & Menor tráfego de mensagens (9 bytes) & Maior quantidade de pacotes (blocos JPEG) \\
-    \textbf{Latência} & Menor latência na transmissão & Alta latência \\
-    \textbf{Hardware} & Capacidade computacional e RAM/PSRAM limitadas & Maior poder computacional e escalabilidade \\
-    \textbf{Firmware e gestão} & Maior complexidade no nó & Menor complexidade de firmware e manutenção centralizada \\
-    \bottomrule
-  \end{tabular}
-  \fonteslide{Tabela adaptada de Andriulo et al. (2024).}
+  \fonteslide{Adaptado de Chen et al. (2021) e Shi, Bai e Yao (2017).}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 2: CNNs, DERIVADOS (U-NET, CRNN + CTC) E QUANTIZAÇÃO
+% ==============================================================================
+\begin{frame}{Referencial Teórico: Arquiteturas de Deep Learning para OCR}
+  \begin{columns}[t]
+    % Coluna Esquerda: Anatomia da CNN + Quantização
+    \column{0.48\textwidth}
+    {\scriptsize\bfseries\color{senacblue}Redes Neurais Convolucionais (CNNs)}
+    \begin{itemize}\scriptsize
+      \setlength{\itemsep}{2pt}
+      \item \textbf{Convolução:} aplica filtros (\textit{kernels}) para extrair traços e contornos locais (entrada em cinza reduz parâmetros).
+      \item \textbf{Max Pooling ($2\times2$):} reduz resolução espacial, filtra atributos dominantes e evita \textit{overfitting}.
+      \item \textbf{Camada Densa:} combina abstrações e classifica os dígitos via \textit{softmax} (modelo adotado: $28\times28$, \textbf{72,4 mil parâmetros}).
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \begin{alertblock}{\scriptsize Otimização para Hardware Embarcado}
+      \scriptsize
+      \textbf{Quantização INT8 e QAT:} converte pesos de 32 bits (FP32) para inteiros de 8 bits. Reduz o modelo para \textbf{81,5 KB} e acelera a inferência sem perda significativa de acurácia.
+    \end{alertblock}
+
+    % Coluna Direita: Derivados de CNN (U-Net e CRNN + CTC)
+    \column{0.49\textwidth}
+    {\scriptsize\bfseries\color{senacblue}Arquiteturas Derivadas para Visão e Sequência}
+    \vspace{0.1cm}
+
+    \begin{block}{\scriptsize U-Net (Segmentação Semântica de ROI)}
+      \scriptsize
+      \begin{itemize}\scriptsize
+        \setlength{\itemsep}{1pt}
+        \item Estrutura \textbf{\textit{Encoder}--\textit{Decoder}} com \textit{skip connections} (preserva bordas finas do visor).
+        \item Treinada com \textbf{BCE + Dice Loss} para compensar o desbalanceamento entre visor pequeno e fundo.
+      \end{itemize}
+    \end{block}
+
+    \vspace{0.15cm}
+
+    \begin{block}{\scriptsize CRNN + CTC (Leitura Sequencial)}
+      \scriptsize
+      \begin{itemize}\scriptsize
+        \setlength{\itemsep}{1pt}
+        \item \textbf{CRNN:} extrator CNN + camadas contextuais (LSTMs ou \textbf{Convoluções 1D dilatadas}, mais leves para borda).
+        \item \textbf{Perda CTC:} alinha sequências sem recortar dígito a dígito, usando o token \textit{blank} e colapso de repetições.
+      \end{itemize}
+    \end{block}
+  \end{columns}
+
+  \vspace{0.2cm}
+  \fonteslide{Adaptado de Ayeni (2022), Atika et al. (2022), Jadon (2020), Shi, Bai e Yao (2017) e Ferreira (2022).}
 \end{frame}
 
 \begin{frame}{Trabalhos Correlatos}
