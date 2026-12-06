@@ -325,127 +325,62 @@
   \end{columns}
 \end{frame}
 
-\subsection{Fundamentos e Evolução do OCR}
-\begin{frame}{Referencial Teórico: Fundamentos e Evolução do OCR}
-  % Parte Superior: Pipeline Visual Didático
-  {\scriptsize\bfseries\color{senacblue}1. Pipeline Clássico de Reconhecimento Óptico de Caracteres (OCR)}
+\subsection{OCR e Deep Learning}
+\begin{frame}{Referencial Teórico: Pipeline de OCR e Arquiteturas de Deep Learning}
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.4cm,
+    box/.style={rectangle, rounded corners=3pt, draw=senacblue, fill=senacblue!8,
+      text width=2.65cm, minimum height=0.8cm, align=center, font=\tiny, inner sep=2pt},
+    arrow/.style={-{Stealth[scale=0.9]}, thick, color=senacorange}]
+    \node[box] (step1) {\textbf{1. Pré-processamento}\\ Escala de cinza e contraste};
+    \node[box, right=of step1] (step2) {\textbf{2. Localização (ROI)}\\ Recorte da janela dos dígitos};
+    \node[box, right=of step2] (step3) {\textbf{3. Classificação}\\ Inferência por dígito ou sequência};
+    \node[box, right=of step3] (step4) {\textbf{4. Pós-processamento}\\ Validação e montagem da leitura};
+    \draw[arrow] (step1) -- (step2);
+    \draw[arrow] (step2) -- (step3);
+    \draw[arrow] (step3) -- (step4);
+  \end{tikzpicture}
+  \raggedright
+
   \vspace{0.15cm}
-
-  \begin{center}
-    \begin{tikzpicture}[
-      node distance=0.35cm,
-      box/.style={
-        rectangle, rounded corners=3pt, draw=senacblue, fill=senacblue!8,
-        text width=2.45cm, minimum height=1.15cm, align=center, font=\scriptsize
-      },
-      arrow/.style={-{Stealth[scale=0.9]}, thick, color=senacblue}
-    ]
-      \node[box] (step1) {\textbf{1. Pré-processamento}\\ \tiny Escala de cinza, contraste e remoção de ruído};
-      \node[box, right=of step1] (step2) {\textbf{2. Localização (ROI)}\\ \tiny Detecção e recorte da janela dos dígitos};
-      \node[box, right=of step2] (step3) {\textbf{3. Classificação}\\ \tiny Inferência dos caracteres (individual ou sequência)};
-      \node[box, right=of step3] (step4) {\textbf{4. Pós-processamento}\\ \tiny Validação sintática e montagem da leitura};
-
-      \draw[arrow] (step1) -- (step2);
-      \draw[arrow] (step2) -- (step3);
-      \draw[arrow] (step3) -- (step4);
-    \end{tikzpicture}
-  \end{center}
-
-  \vspace{0.25cm}
-
-  % Parte Inferior: As 3 Gerações do OCR em 3 colunas comparativas
-  {\scriptsize\bfseries\color{senacblue}Evolução Tecnológica das Abordagens de OCR}
-  \vspace{0.1cm}
-
   \begin{columns}[t]
-    \column{0.32\textwidth}
-    \begin{block}{\scriptsize 1ª Geração: Heurística}
-      \scriptsize
-      \textbf{Template Matching}
-      \begin{itemize}\scriptsize
-        \setlength{\itemsep}{1pt}
-        \item Sobreposição pixel a pixel com gabaritos fixos.
-        \item \textbf{Limitação:} sensível a rotação, escala e iluminação.
-      \end{itemize}
-    \end{block}
-
-    \column{0.32\textwidth}
-    \begin{block}{\scriptsize 2ª Geração: ML Clássico}
-      \scriptsize
-      \textbf{Features Manuais + SVM/MLP}
-      \begin{itemize}\scriptsize
-        \setlength{\itemsep}{1pt}
-        \item Extração manual de bordas (HOG, SIFT).
-        \item \textbf{Limitação:} exige forte engenharia de atributos.
-      \end{itemize}
-    \end{block}
-
-    \column{0.32\textwidth}
-    \begin{block}{\scriptsize 3ª Geração: Deep Learning}
-      \scriptsize
-      \textbf{Redes Neurais (\textit{End-to-End})}
-      \begin{itemize}\scriptsize
-        \setlength{\itemsep}{1pt}
-        \item Aprende padrões visuais direto dos pixels.
-        \item Alta robustez a ruídos e variações reais de campo.
-      \end{itemize}
-    \end{block}
-  \end{columns}
-
-  \vspace{0.2cm}
-  \fonteslide{Adaptado de Chen et al. (2021) e Shi, Bai e Yao (2017).}
-\end{frame}
-
-% ==============================================================================
-% SLIDE 2: CNNs, DERIVADOS (U-NET, CRNN + CTC) E QUANTIZAÇÃO
-% ==============================================================================
-\subsection{Deep Learning para OCR}
-\begin{frame}{Referencial Teórico: Arquiteturas de Deep Learning para OCR}
-  \begin{columns}[t]
-    % Coluna Esquerda: Anatomia da CNN + Quantização
     \column{0.48\textwidth}
     {\scriptsize\bfseries\color{senacblue}Redes Neurais Convolucionais (CNNs)}
     \begin{itemize}\scriptsize
-      \setlength{\itemsep}{2pt}
-      \item \textbf{Convolução:} aplica filtros (\textit{kernels}) para extrair traços e contornos locais (entrada em cinza reduz parâmetros).
-      \item \textbf{Max Pooling ($2\times2$):} reduz resolução espacial, filtra atributos dominantes e evita \textit{overfitting}.
-      \item \textbf{Camada Densa:} combina abstrações e classifica os dígitos via \textit{softmax} (modelo adotado: $28\times28$, \textbf{72,4 mil parâmetros}).
+      \setlength{\itemsep}{1pt}
+      \item \textbf{Convolução:} filtros (\textit{kernels}) extraem traços locais (entrada em cinza reduz parâmetros).
+      \item \textbf{Max Pooling ($2\times2$):} reduz resolução espacial e evita \textit{overfitting}.
+      \item \textbf{Camada Densa:} classifica os dígitos via \textit{softmax} (modelo adotado: $28\times28$, \textbf{72,4 mil parâmetros}).
     \end{itemize}
 
-    \vspace{0.2cm}
+    \vspace{0.1cm}
     \begin{alertblock}{\scriptsize Otimização para Hardware Embarcado}
-      \scriptsize
-      \textbf{Quantização INT8 e QAT:} converte pesos de 32 bits (FP32) para inteiros de 8 bits. Reduz o modelo para \textbf{81,5 KB} e acelera a inferência sem perda significativa de acurácia.
+      \tiny
+      \textbf{Quantização INT8 e QAT:} converte pesos de FP32 para inteiros de 8 bits. Reduz o modelo para \textbf{81,5 KB} e acelera a inferência sem perda significativa de acurácia.
     \end{alertblock}
 
-    % Coluna Direita: Derivados de CNN (U-Net e CRNN + CTC)
     \column{0.49\textwidth}
-    {\scriptsize\bfseries\color{senacblue}Arquiteturas Derivadas para Visão e Sequência}
-    \vspace{0.1cm}
+    {\scriptsize\bfseries\color{senacblue}Derivados de CNN para Visão e Sequência}
 
     \begin{block}{\scriptsize U-Net (Segmentação Semântica de ROI)}
-      \scriptsize
-      \begin{itemize}\scriptsize
+      \begin{itemize}\tiny
         \setlength{\itemsep}{1pt}
-        \item Estrutura \textbf{\textit{Encoder}--\textit{Decoder}} com \textit{skip connections} (preserva bordas finas do visor).
-        \item Treinada com \textbf{BCE + Dice Loss} para compensar o desbalanceamento entre visor pequeno e fundo.
+        \item Estrutura \textbf{\textit{Encoder}--\textit{Decoder}} com \textit{skip connections} (preserva bordas do visor).
+        \item Treinada com \textbf{BCE + Dice Loss} para mitigar o desbalanceamento entre visor e fundo.
       \end{itemize}
     \end{block}
 
-    \vspace{0.15cm}
-
     \begin{block}{\scriptsize CRNN + CTC (Leitura Sequencial)}
-      \scriptsize
-      \begin{itemize}\scriptsize
+      \begin{itemize}\tiny
         \setlength{\itemsep}{1pt}
-        \item \textbf{CRNN:} extrator CNN + camadas contextuais (LSTMs ou \textbf{Convoluções 1D dilatadas}, mais leves para borda).
-        \item \textbf{Perda CTC:} alinha sequências sem recortar dígito a dígito, usando o token \textit{blank} e colapso de repetições.
+        \item \textbf{CRNN:} extrator CNN + camadas contextuais (LSTMs ou \textbf{convoluções 1D dilatadas}, mais leves para borda).
+        \item \textbf{Perda CTC:} alinha sequências sem recortar dígito a dígito, usando o \textit{token} \textit{blank} e o colapso de repetições.
       \end{itemize}
     \end{block}
   \end{columns}
 
-  \vspace{0.2cm}
-  \fonteslide{Adaptado de Ayeni (2022), Atika et al. (2022), Jadon (2020), Shi, Bai e Yao (2017) e Ferreira (2022).}
+  \fonteslide{Adaptado de Chen et al. (2021), Ayeni (2022), Atika et al. (2022), Jadon (2020), Shi, Bai e Yao (2017) e Ferreira (2022).}
 \end{frame}
 
 \subsection{Trabalhos Correlatos}
@@ -483,7 +418,7 @@
 \section{Desenvolvimento}
 % ===============================================================
 \subsection{Metodologia de Pesquisa}
-\begin{frame}{Desenvolvimento \textbar{} Metodologia de Pesquisa: Etapas e POCs}
+\begin{frame}{Metodologia de Pesquisa: Etapas e POCs}
   \begin{columns}[t]
     \column{0.48\textwidth}
     {\footnotesize\bfseries\color{senacblue}Delineamento}
@@ -506,7 +441,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Desenvolvimento \textbar{} Metodologia de Pesquisa: Fluxos Abandonados}
+\begin{frame}{Metodologia de Pesquisa: Fluxos Abandonados}
   \begin{columns}[t]
     \column{0.32\textwidth}
     {\scriptsize\bfseries\color{senacblue}1. Encoder-Decoder ($192\times192$)}
@@ -543,7 +478,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Desenvolvimento \textbar{} Metodologia de Pesquisa: Métricas Avaliadas}
+\begin{frame}{Metodologia de Pesquisa: Métricas Avaliadas}
   \centering
   \scriptsize
   \renewcommand{\arraystretch}{1.25}
@@ -563,7 +498,7 @@
   \end{tabular}
 \end{frame}
 
-\begin{frame}{Desenvolvimento \textbar{} Metodologia de Pesquisa: Definição das Métricas}
+\begin{frame}{Metodologia de Pesquisa: Definição das Métricas}
   \begin{columns}[t]
     \column{0.49\textwidth}
     {\scriptsize\bfseries\color{senacorange}OCR (H1)}
@@ -605,14 +540,14 @@
 \end{frame}
 
 \subsection{Implementação do Fluxo Definitivo}
-\begin{frame}{Desenvolvimento \textbar{} Implementação: Sequência de um Ciclo em \only<1>{\textcolor{corBorda}{Borda}}\only<2>{\textcolor{corNuvem}{Nuvem}}}
+\begin{frame}{Implementação: Sequência de um Ciclo em \only<1>{\textcolor{corBorda}{Borda}}\only<2>{\textcolor{corNuvem}{Nuvem}}}
   \centering
   \only<1>{\resizebox{\textwidth}{!}{\input{sections/desenvolvimento/uml_borda}}}%
   \only<2>{\resizebox{!}{6.4cm}{\input{sections/desenvolvimento/uml_nuvem}}}
   \fonteslide{Fonte: Elaborado pelos autores (2026).}
 \end{frame}
 
-\begin{frame}{Desenvolvimento \textbar{} Implementação: Protótipo em Bancada}
+\begin{frame}{Implementação: Protótipo em Bancada}
   \centering
   \begin{minipage}[t]{0.36\textwidth}\centering
     \includegraphics[height=3.7cm]{sections/imagens/prototipo_conjunto.jpg}\\[2pt]
@@ -634,7 +569,7 @@
 \end{frame}
 
 \subsection{Resultados Alcançados}
-\begin{frame}{Desenvolvimento \textbar{} Resultados: H1 --- Quantização INT8}
+\begin{frame}{Resultados: H1 --- Quantização INT8}
   \begin{columns}[c]
     \column{0.52\textwidth}
     \centering
@@ -650,18 +585,25 @@
     \end{tikzpicture}\\
     {\tiny 7.378 recortes de validação}
     \column{0.45\textwidth}
+    {\scriptsize\bfseries\color{senacblue}Validação (7.378 dígitos): FP32 $\times$ INT8}
     \begin{itemize}\scriptsize
       \item Diferença de \textbf{0,08 p.p.} (7.043 $\times$ 7.037 acertos; McNemar $p = 0{,}29$).
-      \item Macro-F1: 0,946 (FP32) $\times$ 0,945 (INT8).
-      \item Word-Wheel (1.894 imgs): \textbf{92,8\%} leitura exata e \textbf{97,7\%} dígito (CER 0,023).
-      \item Hidrômetro físico (30 fotos): \textbf{25/30} (83,3\%) e 175/180 dígitos (97,2\%, CER 0,028) em ambas ($p = 1{,}0$).
+      \item Macro-F1: 0,946 $\times$ 0,945.
+    \end{itemize}
+    {\scriptsize\bfseries\color{senacblue}Word-Wheel (1.894 imagens): só INT8}
+    \begin{itemize}\scriptsize
+      \item Imagens fora do treino: \textbf{92,8\%} das leituras e \textbf{97,7\%} dos dígitos (CER 0,023).
+    \end{itemize}
+    {\scriptsize\bfseries\color{senacblue}Hidrômetro físico (30 fotos): FP32 $\times$ INT8}
+    \begin{itemize}\scriptsize
+      \item \textbf{25/30} leituras e 175/180 dígitos nas duas versões (McNemar $p = 1{,}0$).
     \end{itemize}
     \vspace{0.1cm}
     {\scriptsize H1 não confirmada: sem redução significativa, o que favorece o INT8.}
   \end{columns}
 \end{frame}
 
-\begin{frame}{Desenvolvimento \textbar{} Resultados: Leitura de Ponta a Ponta}
+\begin{frame}{Resultados: Leitura de Ponta a Ponta}
   \begin{columns}[c]
     \column{0.58\textwidth}
     \centering
@@ -690,7 +632,7 @@
   \fonteslide{Placa e servidor produziram leituras idênticas nos 33 quadros da bancada enviados à placa.}
 \end{frame}
 
-\begin{frame}{Desenvolvimento \textbar{} Resultados: Leituras do Hidrômetro Físico (30 Fotos)}
+\begin{frame}{Resultados: Leituras do Hidrômetro Físico (30 Fotos)}
   \centering
   \includegraphics[width=\linewidth]{sections/imagens/ocr_grade_bancada.png}\\[3pt]
   {\scriptsize \textcolor{corOk}{\textbf{25 de 30}} leituras exatas e 175 de 180 dígitos; os
@@ -699,7 +641,7 @@
   linhas laranja dividem as fatias e os retângulos azuis marcam a face enviada ao classificador.}
 \end{frame}
 
-\begin{frame}{Desenvolvimento \textbar{} Resultados: H2 --- Custo Computacional no Nó}
+\begin{frame}{Resultados: H2 --- Custo Computacional no Nó}
   \begin{columns}[c]
     \column{0.55\textwidth}
     \centering
@@ -737,7 +679,7 @@
   \fonteslide{Fonte: Elaborado pelos autores (2026). Medianas de 30 ciclos por fluxo, com a ROI calibrada e o rádio em classe A.}
 \end{frame}
 
-\begin{frame}{Desenvolvimento \textbar{} Resultados: Latência e Entrega (Métricas Complementares)}
+\begin{frame}{Resultados: Latência e Entrega (Métricas Complementares)}
   \begin{columns}[t]
     \column{0.49\textwidth}
     \centering
@@ -783,7 +725,7 @@
   \fonteslide{Fonte: Elaborado pelos autores (2026). Testes finais, com a ROI calibrada e o rádio em classe A.}
 \end{frame}
 
-\begin{frame}{Desenvolvimento \textbar{} Resultados: H3 --- Energia por Leitura}
+\begin{frame}{Resultados: H3 --- Energia por Leitura}
   \begin{columns}[c]
     \column{0.6\textwidth}
     \centering
@@ -812,7 +754,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Desenvolvimento \textbar{} Resultados: H3 --- Autonomia Estimada}
+\begin{frame}{Resultados: H3 --- Autonomia Estimada}
   \begin{columns}[c]
     \column{0.55\textwidth}
     \centering
@@ -857,7 +799,7 @@
     \setlength{\itemsep}{2.5pt}
     \item \textbf{Objetivo Geral}: atingido --- borda e nuvem comparadas empiricamente no mesmo hardware.
     \item \textbf{OE1 (Fluxos)}: atingido --- firmwares autônomos com \textit{deep sleep} implementados no mesmo hardware.
-    \item \textbf{OE2 (Enlace e Repouso)}: atingido \textbf{em parte} --- AU915 DR6 e Classe A baixaram o repouso para $\approx$6~mA, ainda dominante em intervalos longos.
+    \item \textbf{OE2 (Enlace e Repouso)}: atingido --- AU915 DR6 e Classe A baixaram o repouso para $\approx$6~mA, ainda dominante em intervalos longos.
     \item \textbf{OE3 (Métricas)}: atingido --- \textbf{H1} não confirmada (sem redução significativa); \textbf{H2} e \textbf{H3} confirmadas.
   \end{itemize}
 \end{frame}
