@@ -590,10 +590,6 @@
       \item Diferença de \textbf{0,08 p.p.} (7.043 $\times$ 7.037 acertos; McNemar $p = 0{,}29$).
       \item Macro-F1: 0,946 $\times$ 0,945.
     \end{itemize}
-    {\scriptsize\bfseries\color{senacblue}Word-Wheel (1.894 imagens): só INT8}
-    \begin{itemize}\scriptsize
-      \item Imagens fora do treino: \textbf{92,8\%} das leituras e \textbf{97,7\%} dos dígitos (CER 0,023).
-    \end{itemize}
     {\scriptsize\bfseries\color{senacblue}Hidrômetro físico (30 fotos): FP32 $\times$ INT8}
     \begin{itemize}\scriptsize
       \item \textbf{25/30} leituras e 175/180 dígitos nas duas versões (McNemar $p = 1{,}0$).
@@ -605,28 +601,29 @@
 
 \begin{frame}{Resultados: Leitura de Ponta a Ponta}
   \begin{columns}[c]
-    \column{0.58\textwidth}
+    \column{0.5\textwidth}
     \centering
     \begin{tikzpicture}
-      \begin{axis}[estiloSlides, xbar, scale only axis, width=4.2cm, height=3.9cm,
-          bar width=0.4cm, xmin=0, xmax=112, xtick={0,20,40,60,80,100}, enlarge y limits=0.14,
-          symbolic y coords={fis,man2,man,prev}, ytick={fis,man2,man,prev},
-          yticklabels={{Físico: ROI + face},{Comum: endireitada},{Comum: ROI manual},{Comum: prevista}},
+      \begin{axis}[estiloSlides, xbar, scale only axis, width=3.5cm, height=3.9cm,
+          bar width=0.4cm, xmin=0, xmax=118, xtick={0,50,100}, enlarge y limits=0.14,
+          symbolic y coords={fis,man,prev}, ytick={fis,man,prev},
+          yticklabels={{Hidrômetro real:\\ROI calibrada + face da roda},{Monitor:\\janela marcada à mão},{Monitor:\\janela automática}},
           y dir=reverse, yticklabel style={font=\tiny, align=right},
           xlabel={Leituras exatas (\%)},
           nodes near coords, nodes near coords style={font=\scriptsize\bfseries, anchor=west},
           point meta=explicit symbolic]
         \addplot[fill=senacblue!70, draw=none, bar shift=0pt]
-          coordinates {(0,prev) [0\%] (46,man) [46\%] (82,man2) [82\%] (83,fis) [83\%]};
+          coordinates {(0,prev) [0\%] (46,man) [46\%] (83,fis) [83\%]};
       \end{axis}
     \end{tikzpicture}
-    \column{0.39\textwidth}
+    \column{0.47\textwidth}
     \centering
-    \includegraphics[width=0.95\linewidth,trim=0 1265 0 0,clip]{sections/imagens/ocr_leitura_caixa_manual.png}\\[1pt]
-    {\tiny Captura do ESP32-CAM: janela recortada, fatias e dígitos lidos}
+    \includegraphics[width=0.6\linewidth,trim=0 1265 0 0,clip]{sections/imagens/ocr_leitura_caixa_manual.png}\\[1pt]
+    {\tiny Captura do ESP32-CAM: janela recortada, fatias e dígitos lidos}\\[3pt]
+    \includegraphics[width=0.6\linewidth]{sections/imagens/ocr_exemplo_bancada_000025.png}\\[1pt]
+    {\tiny Hidrômetro real: ROI calibrada e face da roda (retângulos azuis)}
     \begin{itemize}\scriptsize
       \item \textbf{Físico (30 fotos)}: ROI + face, \textbf{83\%} das leituras e \textbf{97\%} dos dígitos.
-      \item JPEG q90 \textbf{não alterou} os acertos entre borda e nuvem.
     \end{itemize}
   \end{columns}
   \fonteslide{Placa e servidor produziram leituras idênticas nos 33 quadros da bancada enviados à placa.}
@@ -737,9 +734,13 @@
           ylabel={mA}]
         \nextgroupplot[title={\color{corNuvem}Nuvem: 2,91~mAh por leitura}]
         \addplot[color=corNuvem, line width=0.35pt] table {sections/dados/corrente_ciclo_nuvem_classe_a.dat};
+        \draw[-{Stealth[length=1.2mm]}, black!70] (axis cs:150,100) -- (axis cs:160,14);
+        \node[font=\tiny\bfseries, text=black!75, fill=white, inner sep=1pt, anchor=south, anchor=south east] at (axis cs:157,100) {repouso $\approx$6~mA};
         \nextgroupplot[title={\color{corBorda}Borda: 0,175~mAh por leitura},
                        xlabel={Tempo desde o despertar (s)}]
         \addplot[color=corBorda, line width=0.35pt] table {sections/dados/corrente_ciclo_borda_classe_a.dat};
+        \draw[-{Stealth[length=1.2mm]}, black!70] (axis cs:30,95) -- (axis cs:30,14);
+        \node[font=\tiny\bfseries, text=black!75, fill=white, inner sep=1pt, anchor=south] at (axis cs:30,95) {repouso $\approx$6~mA};
       \end{groupplot}
     \end{tikzpicture}
     \column{0.37\textwidth}
