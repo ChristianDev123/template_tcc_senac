@@ -53,49 +53,6 @@ potência de transmissão (item 10.5) \cite{anatel2017}. Como os canais de 125 k
 não atingem a largura de faixa mínima, o enquadramento no item 10.3 só é possível 
 com os canais de 500 kHz do \gls{lora}, o que permite a operação em um canal fixo.
 
-O AU915 utiliza 72 canais de uplink, sendo 64 de 125 kHz e 8 de 500 kHz, e 8 
-canais de downlink que se distribuem entre os espectros de frequência
-delimitados pela restrição regulatória. No caso de uplink, 
-como mostrado pela tabela~\ref{tab:uplink_freq_channel}, 
-os canais de 125 kHz são numerados entre 0 e 63 e distribuídos com espaçamentos de 200 kHz,
-iniciando em 915,2 MHz até 927,8 MHz, enquanto os de 500 kHz são numerados entre 64 e 71 
-e distribuídos com espaçamentos de 1,6 MHz, de 915,9 MHz até 927,1 MHz. Já no caso de downlink, 
-como mostrado na tabela~\ref{tab:downlink_freq_channel}, os canais são numerados de 
-0 a 7 e distribuídos entre 923,3 e 927,5 MHz com espaçamentos de 500 kHz 
-\cite{lora_alliance_rp002_105}. 
-
-\begin{table}[H]
-  \centering
-  \caption{Uplink: Canais de Frequência}
-  \label{tab:uplink_freq_channel}
-  \begin{tabular}{|c|c|}
-    \hline
-    \textbf{Canal} & \textbf{Frequência Inicial (MHz)} \\ \hline
-      0  & 915,2 \\ \hline
-      1  & 915,4  \\ \hline
-      2  & 915,6  \\ \hline
-      … &  …  \\ \hline
-      63 & 927,8 \\ \hline
-  \end{tabular}
-  \legend{Fonte: Adaptado de LoRa Alliance \cite{lora_alliance_rp002_105}.}
-\end{table}
-
-\begin{table}[H]
-  \centering
-  \caption{Downlink: Canais de Frequência}
-  \label{tab:downlink_freq_channel}
-  \begin{tabular}{|c|c|}
-    \hline
-   \textbf{Canal} & \textbf{Frequência Inicial (MHz)} \\ \hline
-      0  & 923,3 \\ \hline
-      1  & 923,8  \\ \hline
-      2  & 924,3  \\ \hline
-      … &  …  \\ \hline
-      7 & 927,5 \\ \hline
-  \end{tabular}
-  \legend{Fonte: Adaptado de LoRa Alliance \cite{lora_alliance_rp002_105}.}
-\end{table}
-
 O termo salto de frequência especificado pelo AU915 trata-se de um padrão de envio 
 de pacotes em canais de frequência. Na tecnologia LoRa, adotam-se dois padrões de envio: 
 o \gls{css}, no qual o uplink é transmitido em um canal escolhido de forma pseudoaleatória 
@@ -197,15 +154,3 @@ que entram em conformidade com o AU915.
   \end{tabular}
    \legend{Fonte: Adaptado de LoRa Alliance \cite{lora_alliance_rp002_105}.}
 \end{table}
-
-
-Outro fator importante a determinar dentro de um sistema \gls{lora} é o \gls{eirp}, 
-que é o valor em dBm que representa a potência do sinal de rádio emitido pelo hardware. 
-O valor máximo permitido pela regulação AU915 é de +30 dBm. 
-O \gls{eirp} é determinado pela fórmula~\ref{eq:max_eirp}, 
-em que o parâmetro \textit{TXPower} é configurável via software no dispositivo final.
-
-\begin{equation}
-\label{eq:max_eirp}
-\text{EIRP} = \text{MAX EIRP} - 2 \times \text{TXPower}
-\end{equation}
