@@ -592,7 +592,7 @@
     \end{itemize}
     {\scriptsize\bfseries\color{senacblue}Hidrômetro físico (30 fotos): FP32 $\times$ INT8}
     \begin{itemize}\scriptsize
-      \item \textbf{25/30} leituras e 175/180 dígitos nas duas versões (McNemar $p = 1{,}0$).
+      \item \textbf{25/30} leituras e 175/180 dígitos nas duas versões.
     \end{itemize}
     \vspace{0.1cm}
     {\scriptsize H1 não confirmada: sem redução significativa, o que favorece o INT8.}
@@ -607,7 +607,7 @@
       \begin{axis}[estiloSlides, xbar, scale only axis, width=3.5cm, height=3.9cm,
           bar width=0.4cm, xmin=0, xmax=118, xtick={0,50,100}, enlarge y limits=0.14,
           symbolic y coords={fis,man,prev}, ytick={fis,man,prev},
-          yticklabels={{Hidrômetro real:\\ROI calibrada + face da roda},{Monitor:\\janela marcada à mão},{Monitor:\\janela automática}},
+          yticklabels={{Hidrômetro real:\\ROI calibrada + face da roda},{janela marcada à mão},{janela automática}},
           y dir=reverse, yticklabel style={font=\tiny, align=right},
           xlabel={Leituras exatas (\%)},
           nodes near coords, nodes near coords style={font=\scriptsize\bfseries, anchor=west},
@@ -716,7 +716,7 @@
     \begin{itemize}\scriptsize
       \setlength{\itemsep}{1pt}
       \item Sem retransmissão, 1 bloco perdido anula a imagem: 551/557 pacotes $\rightarrow$ 24/30 leituras.
-      \item Por leitura, 29/30 $\times$ 24/30, sem diferença significativa (Fisher, $p = 0{,}10$).
+      \item Por leitura, 29/30 $\times$ 24/30 (Fisher, $p = 0{,}10$).
     \end{itemize}
   \end{columns}
   \fonteslide{Fonte: Elaborado pelos autores (2026). Testes finais, com a ROI calibrada e o rádio em classe A.}
@@ -748,8 +748,6 @@
     \vspace{0.1cm}
     \begin{itemize}\scriptsize
       \setlength{\itemsep}{2pt}
-      \item 29 ciclos por fluxo: 2,91 $\pm$ 0,14~mAh (nuvem) $\times$ 0,175 $\pm$ 0,004~mAh (borda).
-      \item Consumo regido pelo \textbf{tempo acordado} (147,6~s $\times$ 6,49~s), com corrente média acordado parecida (69,9 $\times$ 71,4~mA).
       \item Repouso de $\approx$6~mA nos dois fluxos (classe A).
     \end{itemize}
   \end{columns}
@@ -829,9 +827,8 @@
     \begin{itemize}\scriptsize
       \setlength{\itemsep}{2.5pt}
       \item Conjunto comum e calibração em monitor; 30 fotos em 1 hidrômetro físico com iluminação fixa.
-      \item Enlace de bancada: 1 nó, receptor monocanal (sem \textit{gateway} multicanal), sem retransmissão e RSSI de $-60$ a $-49$~dBm.
+      \item Enlace de bancada: 1 nó, receptor monocanal (sem \textit{gateway} multicanal) e sem retransmissão.
       \item Alimentação por USB (5~V); $\approx$6~mA em repouso não separados entre rádio e placa; autonomia ideal.
-      \item Disparo marcado 0,3--0,5~s após o despertar real; latência na nuvem sem OCR no servidor ($\approx$2~ms).
     \end{itemize}
     \column{0.48\textwidth}
     {\footnotesize\bfseries\color{senacblue}Trabalhos Futuros}
@@ -839,7 +836,6 @@
       \setlength{\itemsep}{2.5pt}
       \item Avaliar múltiplos hidrômetros e iluminações, além de roletes em transição.
       \item Testar em campo com \textit{gateway} multicanal, múltiplos nós e retransmissão seletiva de blocos.
-      \item Investigar a causa dos 15,6~s do modelo de localização no microcontrolador.
       \item Avaliar U-Net + CRNN + CTC em hardware/versão compatível e implementar atualização OTA.
     \end{itemize}
   \end{columns}
