@@ -5,15 +5,33 @@ de medidores, este trabalho adotou como indicadores para validar a hipótese
 \textit{H1} (comparação entre os modelos em ponto flutuante FP32 e
 quantizados em INT8) as métricas:
 
-\paragraph{F1 Score}
-Média harmônica entre Precisão e Revocação (\textit{Recall}), calculada a
-partir dos Verdadeiros Positivos ($VP$), Falsos Positivos ($FP$) e Falsos
-Negativos ($FN$) extraídos da Matriz de Confusão, conforme a
-Equação~\eqref{eq:f1_score}:
+\paragraph{Precisão, Revocação e F1 Score}
+A Precisão mede a proporção de classificações positivas que estão corretas,
+conforme a Equação~\eqref{eq:precisao}:
+
+\begin{equation}
+    \label{eq:precisao}
+    \text{Precisão} = \frac{VP}{VP + FP}
+\end{equation}
+
+A Revocação (\textit{Recall}) mede a proporção de casos positivos reais que
+foram corretamente identificados, conforme a Equação~\eqref{eq:recall}:
+
+\begin{equation}
+    \label{eq:recall}
+    \text{Revocação} = \frac{VP}{VP + FN}
+\end{equation}
+
+O F1 Score é a média harmônica entre Precisão e Revocação (\textit{Recall}), 
+calculada a partir dos Verdadeiros Positivos ($VP$), Falsos Positivos ($FP$) 
+e Falsos Negativos ($FN$) extraídos da Matriz de Confusão, 
+conforme a Equação~\eqref{eq:f1_score}:
 
 \begin{equation}
     \label{eq:f1_score}
     \text{F1-Score} = \frac{2 \times VP}{2 \times VP + FP + FN}
+    = \frac{2 \times \text{Precisão} \times \text{Revocação}}
+           {\text{Precisão} + \text{Revocação}}
 \end{equation}
 
 Essa métrica avalia o equilíbrio de classificação entre as dez classes
