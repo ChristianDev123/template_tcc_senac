@@ -48,20 +48,7 @@ Nesse caso, não há exigência de salto em frequência nem limite de ocupação
 por canal, mas o equipamento deve atender a três requisitos: largura de faixa 
 a 6 dB de, no mínimo, 500 kHz; potência de pico máxima de 1 W na saída do 
 transmissor; e densidade espectral de potência de, no máximo, 8 dBm em qualquer 
-faixa de 3 kHz. Antenas com ganho superior a 6 dBi exigem a redução da 
-potência de transmissão (item 10.5) \cite{anatel2017}. Como os canais de 125 kHz 
-não atingem a largura de faixa mínima, o enquadramento no item 10.3 só é possível 
-com os canais de 500 kHz do \gls{lora}, o que permite a operação em um canal fixo.
-
-O termo salto de frequência especificado pelo AU915 trata-se de um padrão de envio 
-de pacotes em canais de frequência. Na tecnologia LoRa, adotam-se dois padrões de envio: 
-o \gls{css}, no qual o uplink é transmitido em um canal escolhido de forma pseudoaleatória 
-dentro dos limites regulatórios especificados, em que cada pacote é enviado de forma atomizada, e, 
-em downlink, a mensagem é enviada no mesmo canal em que o uplink foi recebido 
-\cite{semtech2024an1200_86}; e o \gls{lr_fhss}, que tem por objetivo ampliar a capacidade 
-de escalonamento do sistema, sendo aplicável apenas em uplink, funcionando de 
-forma a segmentar a mensagem em diversos pacotes e distribuí-los em diversos canais, 
-assim prevenindo a sobrecarga de canal \cite{lora_alliance_rp002_105}.
+faixa de 3 kHz. 
 
 Outro importante ponto para adequação aos limites regulatórios brasileiros 
 é a configuração de \gls{dr} e, por consequência, 

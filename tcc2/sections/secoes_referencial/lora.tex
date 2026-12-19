@@ -40,8 +40,9 @@ Tal estrutura é utilizada tanto no envio de dados pelo dispositivo final (uplin
     \legend{Fonte: Adaptado de Semtech Corporation \cite{semtech2024an1200}.}
 \end{figure}
 
-A estrutura do pacote de rede de uplink e downlink é a mesma, mas há diferenças em flags específicas entre os tipos de transmissão de dados. 
-A figura~\ref{fig:fhdr_lora_downlink} apresenta a estrutura do ``Frame Header / FHDR'' utilizada em downlink. As estruturas de pacote divergem na flag de classe B, no uplink, por meio da qual o dispositivo final informa ao servidor estar no modo de recebimento de mensagens em tempo programado, e, no pacote downlink, na flag FPending, utilizada para informar a existência de mais mensagens a serem enviadas pelo servidor/gateway.
+A estrutura dos pacotes de uplink e downlink é a mesma, 
+mas há sutis diferenças no componente \texttt{Frame Header / FHDR}, 
+cujas \textit{flags} impactam a comunicação entre os dispositivos finais e o servidor de rede.
 
 Conforme apresentado pela \citeonline{lora_alliance_rp002_105} o tamanho máximo de MACPayload, respeitando o padrão regulatório AU915, que será mais bem explicado e abordado posteriormente, em bytes, é variável e dependente do tamanho ocupado pelo atributo Fopts, que é utilizado para solicitar alterações de parâmetros de rede ao dispositivo final.
 Não utilizando repetidores de sinal que interligam dispositivos finais com gateways, o tamanho máximo de MACPayload é de 250 bytes, restando em torno de 227 bytes utilizáveis em \gls{payload}.
